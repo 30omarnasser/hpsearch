@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Results & checkpoints
+results/trials/
+results/optuna.db
+*.db
+
+# Keep results.json if you want to share it, otherwise add:
+# results/results.json
+
+# Node
+dashboard/node_modules/
+dashboard/dist/
+
+# ML artifacts
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+wandb/
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db

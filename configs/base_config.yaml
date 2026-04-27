@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────
+#  base_config.yaml  —  Shared configuration
+# ─────────────────────────────────────────────
+
+# Model
+model_name: "mistralai/Mistral-7B-v0.1"   # HF model ID or local path
+tokenizer_name: null                         # defaults to model_name if null
+
+# Dataset
+dataset_path: "tatsu-lab/alpaca"            # HF dataset name or local JSONL path
+dataset_split: "train"
+eval_split: "validation"                     # set to null to auto-split from train
+eval_size: 0.1                               # fraction of train used for eval if no eval split
+text_column: "text"                          # column to use as training text (or use template below)
+prompt_template: null                        # jinja2 template; null = use text_column directly
+max_seq_length: 512
+
+# Fine-tuning method
+method: "lora"                               # "lora" | "full"
+
+# Search
+n_trials: 20
+study_name: "hpsearch_run_1"
+storage: "sqlite:///results/optuna.db"       # set null for in-memory (no resume)
+sampler: "tpe"                               # "tpe" | "random" | "cmaes" | "grid"
+pruner: "median"                             # "median" | "hyperband" | "none"
+metric: "eval_loss"
+direction: "minimize"                        # "minimize" | "maximize"
+
+# Training
+seed: 42
+num_epochs: 3
+max_steps: -1                                # overrides num_epochs if > 0
+warmup_ratio: 0.05
+weight_decay: 0.01
+gradient_checkpointing: true
+fp16: false
+bf16: true                                   # use bf16 if GPU supports it
+dataloader_num_workers: 4
+
+# Hardware
+per_device_train_batch_size: 4              # fixed; batch_size in search space overrides grad accum
+per_device_eval_batch_size: 8
+
+# Output
+output_dir: "results/trials"
+save_best_only: true
+logging_steps: 10
+eval_steps: 100
+
+# MLflow
+mlflow_uri: "http://localhost:5000"
+mlflow_experiment: "hpsearch"
